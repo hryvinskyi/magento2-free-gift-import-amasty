@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\FreeGiftImportAmasty\Api\SettingsMapperInterface"
+                type="Hryvinskyi\FreeGiftImportAmasty\Model\SettingsMapper"/>
+    <preference for="Hryvinskyi\FreeGiftImportAmasty\Api\DroppedRuleOptionsInterface"
+                type="Hryvinskyi\FreeGiftImportAmasty\Model\DroppedRuleOptions"/>
+
+    <type name="Hryvinskyi\FreeGift\Model\PastGiftMark\CompositePastGiftMark">
+        <arguments>
+            <argument name="marks" xsi:type="array">
+                <item name="amasty_free_gift" xsi:type="object">Hryvinskyi\FreeGiftImportAmasty\Model\LegacyGiftMark</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Hryvinskyi\FreeGiftImportAmasty\Setup\Patch\Data\ImportFreeGiftSetupPatch">
+        <arguments>
+            <argument name="legacyGiftMark" xsi:type="object">Hryvinskyi\FreeGiftImportAmasty\Model\LegacyGiftMark</argument>
+            <argument name="serializer" xsi:type="object">Magento\Framework\Serialize\Serializer\Json</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Model\AdminOrder\Create">
+        <plugin name="hryvinskyi_free_gift_import_refuse_legacy_gift_on_admin_reorder"
+                type="Hryvinskyi\FreeGiftImportAmasty\Plugin\RefuseLegacyGiftOnAdminReorder"/>
+    </type>
+
+    <type name="Hryvinskyi\FreeGiftImportAmasty\Plugin\RefuseLegacyGiftOnAdminReorder">
+        <arguments>
+            <argument name="legacyGiftMark" xsi:type="object">Hryvinskyi\FreeGiftImportAmasty\Model\LegacyGiftMark</argument>
+        </arguments>
+    </type>
+</config>
